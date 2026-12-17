@@ -1,0 +1,20 @@
+{
+  "name": "apuntar-cumples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calendario privado de cumpleaños de amigos y familia",
+  "scripts": {
+    "www": "python preparar-www.py",
+    "cap:add": "npm run www && npx cap add android",
+    "cap:sync": "npm run www && npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.endikale.cumples",
+  "appName": "Cumples",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_name",
+      "iconColor": "#e8437c"
+    }
+  }
+}

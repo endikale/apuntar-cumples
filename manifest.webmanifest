@@ -1,0 +1,19 @@
+{
+  "name": "Cumples — amigos y familia",
+  "short_name": "Cumples",
+  "description": "Calendario privado de cumpleaños. Datos solo en tu dispositivo.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8fa",
+  "theme_color": "#e8437c",
+  "lang": "es-ES",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Añadir cumple", "short_name": "Añadir", "url": "./index.html?add=1", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

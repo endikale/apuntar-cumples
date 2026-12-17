@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8437c">
+  <meta name="description" content="Calendario privado de cumpleaños de amigos y familia. 100% local.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cumples">
+  <title>Cumples · Tus personas, tus fechas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <div class="brand"><span class="brand-emoji">🎂</span> Cumples</div>
+      <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav">
+          <button class="nav-item active" data-view="inicio"><span>🏠</span> Inicio</button>
+          <button class="nav-item" data-view="calendario"><span>📅</span> Calendario</button>
+          <button class="nav-item" data-view="personas"><span>👥</span> Personas</button>
+          <button class="nav-item" data-view="ajustes"><span>⚙️</span> Ajustes</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="btn btn--primario btn--ancho" id="addBtnSide">+ Añadir cumple</button>
+          <p class="muted tiny">Tus datos se quedan en tu dispositivo. Sin nube, sin cuentas.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section id="view-inicio" class="view active">
+          <div class="hero">
+            <div>
+              <p class="eyebrow" id="saludo">Hola 👋</p>
+              <h1>Tus cumpleaños, en un solo lugar.</h1>
+              <p class="muted" id="resumen">Cargando…</p>
+            </div>
+            <div class="hero-counter" id="heroCounter"><strong>—</strong><span>próximo</span></div>
+          </div>
+
+          <div class="search-wrap">
+            <input type="search" id="searchInput" placeholder="Buscar por nombre, apodo, nota o relación…" autocomplete="off">
+            <span class="search-icon">🔎</span>
+          </div>
+
+          <div class="chips" id="filterChips">
+            <button class="chip active" data-filter="todos">Todos</button>
+            <button class="chip" data-filter="familia">Familia</button>
+            <button class="chip" data-filter="amigo">Amigos</button>
+            <button class="chip" data-filter="trabajo">Trabajo</button>
+            <button class="chip" data-filter="otro">Otros</button>
+          </div>
+
+          <div id="resultados"></div>
+        </section>
+
+        <section id="view-calendario" class="view">
+          <div class="section-head">
+            <h1>Calendario</h1>
+            <div class="cal-nav">
+              <button class="icon-btn" id="calPrev" aria-label="Mes anterior">‹</button>
+              <strong id="calTitle"></strong>
+              <button class="icon-btn" id="calNext" aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+          <div class="calendar" id="calendar"></div>
+          <p class="muted tiny">Toca un día con points para ver quién cumple ese día.</p>
+        </section>
+
+        <section id="view-personas" class="view">
+          <div class="section-head">
+            <h1>Personas</h1>
+            <button class="btn btn--primario" id="addBtnPersonas">+ Añadir</button>
+          </div>
+          <div class="grid" id="personasGrid"></div>
+        </section>
+
+        <section id="view-ajustes" class="view">
+          <div class="section-head"><h1>Ajustes</h1></div>
+          <div class="settings">
+            <div class="card">
+              <h2>Avisos</h2>
+              <label class="field-check"><input type="checkbox" id="notifWeek" checked> Avisar 7 días antes</label>
+              <label class="field-check"><input type="checkbox" id="notifDay" checked> Avisar el mismo día</label>
+              <label class="field">Hora del aviso <input type="time" id="notifHour" value="09:00"></label>
+              <button class="btn" id="testNotif">Probar notificación</button>
+              <p class="muted tiny" id="notifState"></p>
+            </div>
+            <div class="card">
+              <h2>Datos</h2>
+              <p class="muted tiny">Nada sale de tu dispositivo. Haz copias de seguridad de vez en cuando.</p>
+              <div class="row-btns">
+                <button class="btn" id="exportJson">💾 Exportar copia</button>
+                <button class="btn" id="importJson">📂 Importar copia</button>
+                <button class="btn" id="exportCsv">📄 Exportar CSV</button>
+                <button class="btn" id="exportIcs">📅 Añadir al calendario (.ics)</button>
+              </div>
+              <input type="file" id="importFile" accept="application/json" hidden>
+            </div>
+            <div class="card">
+              <h2>Tema</h2>
+              <div class="row-btns">
+                <button class="btn" data-theme="claro">☀️ Claro</button>
+                <button class="btn" data-theme="oscuro">🌙 Oscuro</button>
+                <button class="btn" data-theme="auto">🖥️ Automático</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <button class="fab" id="fab" aria-label="Añadir cumpleaños">+</button>
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="personDialog" class="dialog">
+    <form method="dialog" id="personForm">
+      <div class="dialog-head">
+        <h2 id="dialogTitle">Nuevo cumple</h2>
+        <button type="button" class="icon-btn" id="closeDialog" aria-label="Cerrar">✕</button>
+      </div>
+      <input type="hidden" id="pId" value="">
+      <div class="form-grid">
+        <label class="field">Nombre * <input id="pNombre" required maxlength="60" autocomplete="off"></label>
+        <label class="field">Apodo <input id="pApodo" maxlength="40" autocomplete="off"></label>
+        <label class="field">Fecha de nacimiento <span class="muted tiny">(el año es opcional: pon 01 si no lo sabes)</span><input id="pFecha" type="date" required min="0001-01-01" max="2100-12-31"></label>
+        <label class="field">Relación
+          <select id="pRelacion">
+            <option value="familia">Familia</option>
+            <option value="amigo" selected>Amigo/a</option>
+            <option value="trabajo">Trabajo</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+        <label class="field">Teléfono <input id="pTel" type="tel" maxlength="30"></label>
+      </div>
+      <label class="field">Notas <textarea id="pNotas" rows="3" placeholder="Le gusta el chocolate negro, le encantan las plantas…"></textarea></label>
+      <label class="field-check"><input type="checkbox" id="pSilenciado"> No avisar de esta persona</label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--peligro" id="deleteBtn">Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cancelBtn">Cancelar</button>
+        <button type="submit" class="btn btn--primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="dialog dialog--detail">
+    <div class="dialog-head">
+      <h2 id="detailTitle">Persona</h2>
+      <button type="button" class="icon-btn" id="closeDetail" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
